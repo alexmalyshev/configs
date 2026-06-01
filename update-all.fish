@@ -1,3 +1,3 @@
 function update-all
-  sudo dnf update --refresh && sudo dnf upgrade && flatpak upgrade
+  sudo dnf update --refresh --assumeyes && sudo dnf upgrade --assumeyes && flatpak upgrade --assumeyes
 end
