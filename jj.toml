@@ -1,0 +1,15 @@
+[user]
+name = "Alex Malyshev"
+email = "lex.malyshev@gmail.com"
+
+[ui]
+default-command = "log"
+
+[aliases]
+sync = ["git", "fetch", "--all-remotes"]
+update-all = ["util", "exec", "--", "bash", "-c", """
+  jj sync
+  jj bookmark set -r main@upstream main
+  jj rebase -d main -b 'bookmarks()'
+  jj git push -b main
+""", ""]
